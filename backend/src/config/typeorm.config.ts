@@ -1,0 +1,21 @@
+import { DataSource } from 'typeorm';
+import { Item } from '../items/entities/item.entity';
+
+export const AppDataSource = new DataSource({
+  type: 'postgres',
+  host: process.env.DB_HOST || 'localhost',
+  port: parseInt(process.env.DB_PORT || '5432', 10),
+  username: process.env.DB_USERNAME || 'postgres',
+  password: process.env.DB_PASSWORD || 'postgres',
+  database: process.env.DB_DATABASE || 'test_task_db',
+  entities: [Item],
+  migrations: ['src/database/migrations/*.ts'],
+  synchronize: false,
+  extra: {
+    max: 20,
+    min: 5,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 2000,
+  },
+});
+
